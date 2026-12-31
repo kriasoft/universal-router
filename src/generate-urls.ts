@@ -7,7 +7,7 @@
  * LICENSE.txt file in the root directory of this source tree.
  */
 
-import type { ParseOptions, CompileOptions } from './path-to-regexp.js'
+import type { ParseOptions, CompileOptions, Token } from './path-to-regexp.js'
 import { parse, compile, stringify, TokenData } from './path-to-regexp.js'
 import UniversalRouter, { Route, Routes } from './universal-router.js'
 
@@ -64,6 +64,16 @@ function cacheRoutes(
   }
 }
 
+function collectKeys(tokens: Token[], keys: Keys): void {
+  for (const token of tokens) {
+    if (token.type === 'group') {
+      collectKeys(token.tokens, keys)
+    } else if (token.type !== 'text') {
+      keys[token.name] = true
+    }
+  }
+}
+
 /**
  * Create a function to generate urls by route names.
  */
@@ -115,16 +125,7 @@ function generateUrls(
       const tokens = parse(fullPath, opts)
       const toPath = compile(fullPath, opts)
       const keys: Keys = Object.create(null)
-      for (let i = 0; i < tokens.tokens.length; i++) {
-        const token = tokens.tokens[i]
-        if (token && token.type !== 'text') {
-          if (token.type === 'group') {
-            keys[String(i)] = true
-          } else {
-            keys[token.name] = true
-          }
-        }
-      }
+      collectKeys(tokens.tokens, keys)
       regexp = { toPath, keys }
       regexpByRoute.set(route, regexp)
     }

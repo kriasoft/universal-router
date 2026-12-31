@@ -846,3 +846,20 @@ describe('UniversalRouterSync', () => {
     expect(context).toHaveProperty('route.path', ['/e', '/f'])
   })
 })
+
+test('rejects a pathname that does not start with baseUrl', async () => {
+  const router = new UniversalRouter(
+    { path: '/app', action: () => 'app' },
+    { baseUrl: '/en' },
+  )
+  expect(await router.resolve('/en/app')).toBe('app')
+  await expect(router.resolve('/de/app')).rejects.toThrow('Route not found')
+})
+
+test('keeps the leading slash of baseUrl after a trailing slash', async () => {
+  const router = new UniversalRouter({
+    path: '/posts',
+    children: [{ path: '', action: (context) => context.baseUrl }],
+  })
+  expect(await router.resolve('/posts/')).toBe('/posts')
+})

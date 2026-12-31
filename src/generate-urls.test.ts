@@ -280,3 +280,13 @@ describe('generateUrls', () => {
     expect(url('group')).toBe('/foo')
   })
 })
+
+test('does not add params used in optional groups to the query string', () => {
+  const router = new UniversalRouter({ path: '/users{/:id}', name: 'user' })
+  const url = generateUrls(router, {
+    stringifyQueryParams: (params) =>
+      new URLSearchParams(params as Record<string, string>).toString(),
+  })
+  expect(url('user', { id: '5' })).toBe('/users/5')
+  expect(url('user', { id: '5', tab: 'posts' })).toBe('/users/5?tab=posts')
+})

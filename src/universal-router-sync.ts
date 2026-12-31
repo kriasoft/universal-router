@@ -188,7 +188,9 @@ function matchRoute<R, C extends RouterContext>(
         if (matchResult) {
           const { path } = matchResult
           matchResult.path =
-            !end && path.charAt(path.length - 1) === '/' ? path.substr(1) : path
+            !end && path.charAt(path.length - 1) === '/'
+              ? path.slice(0, -1)
+              : path
           matchResult.params = { ...parentParams, ...matchResult.params }
           return {
             done: false,
@@ -292,12 +294,15 @@ class UniversalRouterSync<R = any, C extends RouterContext = RouterContext> {
         ? { pathname: pathnameOrContext }
         : pathnameOrContext),
     }
-    const matchResult = matchRoute(
-      this.root,
-      this.baseUrl,
-      this.options,
-      context.pathname.substr(this.baseUrl.length),
-    )
+    const matchResult: ReturnType<typeof matchRoute<R, C>> =
+      context.pathname.startsWith(this.baseUrl)
+        ? matchRoute(
+            this.root,
+            this.baseUrl,
+            this.options,
+            context.pathname.substr(this.baseUrl.length),
+          )
+        : { next: () => ({ done: true, value: false }) }
     const resolve = this.options.resolveRoute || resolveRoute
     let matches: IteratorResult<RouteMatch<R, C>, false>
     let nextMatches: IteratorResult<RouteMatch<R, C>, false> | null
