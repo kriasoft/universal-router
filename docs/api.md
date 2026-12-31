@@ -23,7 +23,7 @@ Second `options` argument is optional where you can pass the following:
 import UniversalRouter from 'universal-router'
 
 const routes = {
-  path: '/page', // string, array of strings, or a regular expression, optional
+  path: '/page', // string or array of strings, optional
   name: 'page', // unique string, optional
   parent: null, // route object or null, automatically filled by the router
   children: [], // array of route objects, optional

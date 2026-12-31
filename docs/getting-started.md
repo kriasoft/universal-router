@@ -33,16 +33,15 @@ router.resolve({ pathname: '/one' }).then((result) => {
 })
 ```
 
-If you don't want to use npm to manage client packages, the `universal-router` npm package
-also provide single-file distributions, which are hosted on a [CDN](https://unpkg.com/):
+If you don't want to use npm to manage client packages, you can import the ES modules
+directly from a [CDN](https://unpkg.com/):
 
 ```html
-<script src="https://unpkg.com/universal-router/universal-router.js"></script>
-<script src="https://unpkg.com/universal-router/universal-router.min.js"></script>
-<script src="https://unpkg.com/universal-router/universal-router-sync.js"></script>
-<script src="https://unpkg.com/universal-router/universal-router-sync.min.js"></script>
-<script src="https://unpkg.com/universal-router/universal-router-generate-urls.js"></script>
-<script src="https://unpkg.com/universal-router/universal-router-generate-urls.min.js"></script>
+<script type="module">
+  import UniversalRouter from 'https://unpkg.com/universal-router@10/universal-router.js'
+  import UniversalRouterSync from 'https://unpkg.com/universal-router@10/universal-router-sync.js'
+  import generateUrls from 'https://unpkg.com/universal-router@10/generate-urls.js'
+</script>
 ```
 
 **Note**: You may need to include
